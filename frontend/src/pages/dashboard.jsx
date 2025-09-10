@@ -18,11 +18,12 @@ export default function Dashboard() {
   const [resumes, setResumes] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
+const API = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     const fetchResumes = async () => {
       try {
-        const res = await axios.get("http://localhost:8080/resumes", {
+        const res = await axios.get(`${API}/resumes`, {
           withCredentials: true,
         });
         if (res.data?.success) {
@@ -40,7 +41,7 @@ export default function Dashboard() {
   const handleDelete = async (id) => {
     if (!window.confirm("Are you sure you want to delete this resume?")) return;
     try {
-      await axios.delete(`http://localhost:8080/resumes/${id}`, {
+      await axios.delete(`${API}/resumes/${id}`, {
         withCredentials: true,
       });
       setResumes((prev) => prev.filter((r) => r._id !== id));

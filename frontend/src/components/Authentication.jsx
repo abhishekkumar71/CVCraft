@@ -17,6 +17,7 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 import { useNavigate } from "react-router-dom";
 import { useSnackbar } from "notistack";
+import Loader from "./Loader";
 
 export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
   const { enqueueSnackbar } = useSnackbar();
@@ -26,6 +27,7 @@ export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState(null);
@@ -33,7 +35,7 @@ export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const API_BASE_URL = "http://localhost:8080";
+  const API_BASE_URL = import.meta.env.VITE_API_URL;
   const handleClose = () => {
     setOpen(false);
     setErrors({});
@@ -64,6 +66,7 @@ export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    setLoading(true);
     setServerError(null);
     setServerSuccess(null);
     if (!validateFields()) return;
@@ -102,6 +105,8 @@ export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
         error.message ||
         "Something went wrong!";
       enqueueSnackbar(errMsg, { variant: "error" });
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -197,6 +202,8 @@ export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
           >
             {isLogin ? "Login" : "Signup"}
           </Button>
+                <Loader open={loading} />
+
         </Box>
 
         <Typography variant="body2" sx={{ mt: 2, textAlign: "center" }}>

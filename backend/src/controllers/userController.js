@@ -23,8 +23,8 @@ module.exports.signup = async (req, res) => {
     const token = createSecretToken(newUser._id);
     res.cookie("cookie", token, {
       httpOnly: true,
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       secure: process.env.NODE_ENV === "production",
-      sameSite: "strict",
     });
     return res.status(status.CREATED).json({
       message: "User sign Up successful!",
@@ -65,7 +65,7 @@ module.exports.login = async (req, res) => {
 
     res.cookie("cookie", token, {
       httpOnly: true,
-      sameSite: "strict",
+      sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       secure: process.env.NODE_ENV === "production",
     });
     return res.status(201).json({

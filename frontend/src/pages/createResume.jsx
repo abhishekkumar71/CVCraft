@@ -37,11 +37,12 @@ export default function CreateResume({ user, setAuthOpen }) {
   const params = new URLSearchParams(location.search);
   const selectedTemplate = params.get("template");
   const { id } = useParams();
+const API = import.meta.env.VITE_API_URL;
   useEffect(() => {
     if (id) {
       const fetchResume = async () => {
         try {
-          const res = await axios.get(`http://localhost:8080/resumes/${id}`, {
+          const res = await axios.get(`${API}/resumes/${id}`, {
             withCredentials: true,
           });
           console.log(res);
@@ -126,7 +127,7 @@ export default function CreateResume({ user, setAuthOpen }) {
 
     try {
       setUploading(true);
-      const backendUrl = "http://localhost:8080";
+      const backendUrl = `${API}`;
 
       const endpoint =
         section === "certifications"
@@ -276,7 +277,7 @@ export default function CreateResume({ user, setAuthOpen }) {
           fd.append("type", "preview");
 
           const uploadRes = await axios.post(
-            "http://localhost:8080/api/upload/preview",
+            `${API}/api/upload/preview`,
             fd,
             {
               headers: { "Content-Type": "multipart/form-data" },
@@ -346,10 +347,10 @@ export default function CreateResume({ user, setAuthOpen }) {
 
     try {
       const res = id
-        ? await axios.put(`http://localhost:8080/resumes/${id}`, payload, {
+        ? await axios.put(`${API}/resumes/${id}`, payload, {
             withCredentials: true,
           })
-        : await axios.post("http://localhost:8080/resumes", payload, {
+        : await axios.post(`${API}/resumes`, payload, {
             withCredentials: true,
           });
 
@@ -389,7 +390,7 @@ export default function CreateResume({ user, setAuthOpen }) {
     try {
       setLoadingAI(true);
       const res = await axios.post(
-        "http://localhost:8080/resumes/enhance-temp",
+        `${API}/resumes/enhance-temp`,
         { formData },
         { withCredentials: true }
       );
