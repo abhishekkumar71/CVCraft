@@ -1,0 +1,30 @@
+[
+  {
+    "id": "modern",
+    "name": "Modern",
+    "preview": "/templates/modern.png",
+    "supportsPhoto": true,
+    "description": "Clean design with bold headings, photo on the left."
+  },
+  {
+    "id": "classic",
+    "name": "Classic",
+    "preview": "/templates/classic.png",
+    "supportsPhoto": false,
+    "description": "Traditional, two-column, no photo."
+  },
+  {
+    "id": "minimal",
+    "name": "Minimal",
+    "preview": "/templates/minimal.png",
+    "supportsPhoto": false,
+    "description": "Very clean and compact — great for ATS."
+  },
+  {
+    "id": "creative",
+    "name": "Creative",
+    "preview": "/templates/creative.png",
+    "supportsPhoto": true,
+    "description": "Colorful accents and creative layout."
+  }
+]
