@@ -47,7 +47,7 @@ export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
     setConfirmPassword("");
   };
 
-  const validateFields = () => {
+  const validateFields = (updateErrors = true) => {
     const newErrors = {};
     if (!email) newErrors.email = "Email is required";
     if (!password) newErrors.password = "Password is required";
@@ -60,7 +60,8 @@ export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
         newErrors.confirmPassword = "Passwords do not match";
       }
     }
-    setErrors(newErrors);
+
+    if (updateErrors) setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
@@ -109,7 +110,9 @@ export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
       setLoading(false);
     }
   };
-
+  const hasErrors = () => {
+    return Object.keys(errors).length > 0;
+  };
   return (
     <Dialog open={open} onClose={handleClose}>
       <DialogTitle>
@@ -198,12 +201,12 @@ export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
           <Button
             variant="contained"
             type="submit"
+            disabled={loading || !validateFields(false)}
             sx={{ backgroundColor: "#0d47a1" }}
           >
             {isLogin ? "Login" : "Signup"}
           </Button>
-                <Loader open={loading} />
-
+          <Loader open={loading} />
         </Box>
 
         <Typography variant="body2" sx={{ mt: 2, textAlign: "center" }}>
