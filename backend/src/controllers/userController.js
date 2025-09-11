@@ -62,7 +62,7 @@ module.exports.login = async (req, res) => {
       });
     }
     const token = createSecretToken(user._id);
-
+    console.log(process.env.NODE_ENV);
     res.cookie("cookie", token, {
       httpOnly: true,
       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
