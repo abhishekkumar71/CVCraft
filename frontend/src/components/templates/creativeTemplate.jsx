@@ -24,7 +24,7 @@ export default function CreativeTemplate({ data = {} }) {
   return (
     <Box
       sx={{
-        width: "100%", 
+        width: "100%",
         height: "1123px",
         bgcolor: "#fff",
         boxShadow: 3,
@@ -34,7 +34,8 @@ export default function CreativeTemplate({ data = {} }) {
         mx: "auto",
       }}
     >
-      <Grid container sx={{ height: "100%",flexDirection:"column" }}>
+      {/* Top-level container: row layout */}
+      <Grid container sx={{ height: "100%" }}>
         {/* Left Sidebar */}
         <Grid
           item
@@ -45,7 +46,6 @@ export default function CreativeTemplate({ data = {} }) {
             color: "#fff",
             p: 3,
             textAlign: "center",
-            height: "100%",
           }}
         >
           <Avatar
@@ -60,11 +60,7 @@ export default function CreativeTemplate({ data = {} }) {
           </Typography>
           <Typography
             variant="subtitle1"
-            sx={{
-              fontWeight: 500,
-              mb: 3,
-              textTransform: "uppercase",
-            }}
+            sx={{ fontWeight: 500, mb: 3, textTransform: "uppercase" }}
           >
             {info.title || "Title"}
           </Typography>
@@ -97,22 +93,10 @@ export default function CreativeTemplate({ data = {} }) {
               </Typography>
               <Box
                 sx={{
-                  display: "grid",
-                  gridTemplateColumns: {
-                    xs: "repeat(2, 1fr)",
-                    sm: "repeat(3, 1fr)",
-                  },
+                  display: "flex",
+                  flexWrap: "wrap",
                   gap: 1,
-                  alignItems: "start",
-                  justifyItems: "start",
-                  maxHeight: 200,
-                  overflowY: "auto",
-                  pr: 0.5,
-                  "&::-webkit-scrollbar": { width: 4 },
-                  "&::-webkit-scrollbar-thumb": {
-                    backgroundColor: "rgba(255,255,255,0.4)",
-                    borderRadius: 2,
-                  },
+                  justifyContent: "flex-start",
                 }}
               >
                 {skills.map((s, i) => (
@@ -121,12 +105,11 @@ export default function CreativeTemplate({ data = {} }) {
                     label={s}
                     size="small"
                     sx={{
+                      width: "min-content",
                       bgcolor: "#1e3a5f",
                       color: "#fff",
                       fontSize: "0.75rem",
                       whiteSpace: "normal",
-                      maxWidth: "100%",
-                      justifySelf: "stretch",
                     }}
                   />
                 ))}
@@ -164,13 +147,7 @@ export default function CreativeTemplate({ data = {} }) {
           item
           xs={12}
           md={8}
-          sx={{
-            p: 4,
-            color: "#000",
-            height: "100%",
-            overflow: "hidden",
-            textAlign: "left",
-          }}
+          sx={{ p: 4, color: "#000", overflow: "hidden", textAlign: "left" }}
         >
           <Section
             title="EXPERIENCE"
@@ -181,7 +158,7 @@ export default function CreativeTemplate({ data = {} }) {
               description: exp.description,
             }))}
             maxHeight={200}
-          />{" "}
+          />
           <Section
             title="EDUCATION"
             items={education.map((edu) => ({
@@ -190,7 +167,7 @@ export default function CreativeTemplate({ data = {} }) {
               year: edu.year,
             }))}
             maxHeight={150}
-          />{" "}
+          />
           <Section title="PROJECTS" items={projects} maxHeight={150} />
           <Section title="ACHIEVEMENTS" items={achievements} maxHeight={120} />
         </Grid>
@@ -218,15 +195,9 @@ function Section({ title, items, maxHeight }) {
       <Box sx={{ maxHeight, overflowY: "auto", pr: 1 }}>
         {items.map((item, i) => (
           <Box key={i} sx={{ mb: 1 }}>
-            {item.title && (
-              <Typography sx={{ fontWeight: 700 }}>{item.title}</Typography>
-            )}
-            {item.school && (
-              <Typography sx={{ fontWeight: 600 }}>{item.school}</Typography>
-            )}
-            {item.degree && (
-              <Typography sx={{ fontWeight: 700 }}>{item.degree}</Typography>
-            )}
+            {item.title && <Typography sx={{ fontWeight: 700 }}>{item.title}</Typography>}
+            {item.school && <Typography sx={{ fontWeight: 600 }}>{item.school}</Typography>}
+            {item.degree && <Typography sx={{ fontWeight: 700 }}>{item.degree}</Typography>}
 
             {item.role && (
               <Typography sx={{ fontWeight: 600 }}>
@@ -235,14 +206,12 @@ function Section({ title, items, maxHeight }) {
               </Typography>
             )}
 
-            {/* Year */}
             {item.year && (
               <Typography variant="caption" color="text.secondary">
                 {item.year}
               </Typography>
             )}
 
-            {/* Description */}
             {item.description && (
               <Typography
                 variant="body2"
