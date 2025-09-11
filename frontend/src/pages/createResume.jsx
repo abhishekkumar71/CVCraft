@@ -1072,7 +1072,7 @@ const API = import.meta.env.VITE_API_URL;
               sx={{
                 transform: "scale(0.45)",
                 transformOrigin: "top left",
-                width: "800px",
+                width: "max-content",
                 background: "#fff",
                 padding: "20px",
                 border: "1px solid #ccc",

@@ -24,8 +24,8 @@ export default function CreativeTemplate({ data = {} }) {
   return (
     <Box
       sx={{
-        width: "794px", // A4 width in px (for preview look)
-        height: "1123px", // A4 height in px (for preview look)
+        width: "100%", 
+        height: "1123px",
         bgcolor: "#fff",
         boxShadow: 3,
         borderRadius: 2,
@@ -34,7 +34,7 @@ export default function CreativeTemplate({ data = {} }) {
         mx: "auto",
       }}
     >
-      <Grid container sx={{ height: "100%" }}>
+      <Grid container sx={{ height: "100%",flexDirection:"column" }}>
         {/* Left Sidebar */}
         <Grid
           item
