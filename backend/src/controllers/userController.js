@@ -97,7 +97,7 @@ module.exports.me = async (req, res) => {
   }
 };
 module.exports.logout = async (req, res) => {
-  res.clearCookie("token", {
+  res.clearCookie("cookie", {
     httpOnly: true,
     sameSite: "strict",
     secure: process.env.NODE_ENV === "production",
