@@ -4,13 +4,22 @@ const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
 
 module.exports.generateContent = async function (formData) {
   const prompt = `
-You are a professional resume enhancer. Enhance only the professional content:
-- Keep personal info (name, email, phone, title) exactly as provided.
-- Enhance education, experience, projects, certifications, achievements for clarity and professionalism.
-- Suggest up to 5 relevant skills based on experience/projects. Do NOT exceed 5 or remove existing skills.
-- Keep all fields intact; do not add/remove objects in arrays.
-- Return the result as valid JSON in the same structure as input.
-  
+You are a professional resume enhancer. Enhance only the professional content.
+
+Rules:
+1. Do NOT modify personal info (name, email, phone, title) or remove/add fields.
+2. Improve clarity, grammar, and professionalism in:
+   - Education
+   - Experience
+   - Projects
+   - Certifications
+   - Achievements
+3. Suggest **up to 5 relevant skills** based on projects/experience; do NOT remove existing skills.
+4. Do NOT exceed the length of input significantly.
+5. Return the result as valid JSON with **the same structure as input**.
+6. Keep all arrays intact; do not add/remove objects.
+7. Keep descriptions concise, but professional.
+
 Input Resume:
 ${JSON.stringify(formData)}
 `;

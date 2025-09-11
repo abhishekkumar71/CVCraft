@@ -34,7 +34,6 @@ export default function CreativeTemplate({ data = {} }) {
         mx: "auto",
       }}
     >
-      {/* Top-level container: row layout */}
       <Grid container sx={{ height: "100%" }}>
         {/* Left Sidebar */}
         <Grid
@@ -94,9 +93,9 @@ export default function CreativeTemplate({ data = {} }) {
               <Box
                 sx={{
                   display: "grid",
-                  gridTemplateColumns: "repeat(3, auto)", // 3 columns, auto width
+                  gridTemplateColumns: "repeat(3, max-content)",
                   gap: 1,
-                  justifyContent: "start",
+                  justifyContent: "flex-start",
                 }}
               >
                 {skills.map((s, i) => (
@@ -105,11 +104,9 @@ export default function CreativeTemplate({ data = {} }) {
                     label={s}
                     size="small"
                     sx={{
-                      width: "max-content",
                       bgcolor: "#1e3a5f",
                       color: "#fff",
                       fontSize: "0.75rem",
-                      whiteSpace: "normal",
                     }}
                   />
                 ))}
@@ -150,38 +147,22 @@ export default function CreativeTemplate({ data = {} }) {
           sx={{
             p: 4,
             color: "#000",
-            overflowX: "hidden", // prevent horizontal growth
-            overflowY: "auto",   // allow vertical scroll if content is tall
+            overflow: "hidden",
             textAlign: "left",
           }}
         >
-          <Section
-            title="EXPERIENCE"
-            items={experience.map((exp) => ({
-              role: exp.role,
-              company: exp.company,
-              year: exp.duration,
-              description: exp.description,
-            }))}
-          />
-          <Section
-            title="EDUCATION"
-            items={education.map((edu) => ({
-              title: edu.degree,
-              school: edu.school,
-              year: edu.year,
-            }))}
-          />
-          <Section title="PROJECTS" items={projects} />
-          <Section title="ACHIEVEMENTS" items={achievements} />
+          <Section title="EXPERIENCE" items={experience} minHeight={150} maxHeight={250} />
+          <Section title="EDUCATION" items={education} minHeight={100} maxHeight={180} />
+          <Section title="PROJECTS" items={projects} minHeight={100} maxHeight={220} />
+          <Section title="ACHIEVEMENTS" items={achievements} minHeight={80} maxHeight={150} />
         </Grid>
       </Grid>
     </Box>
   );
 }
 
-// 🔹 Reusable Section
-function Section({ title, items }) {
+// 🔹 Section component with dynamic vertical space
+function Section({ title, items, minHeight, maxHeight }) {
   return (
     <>
       <Typography
@@ -196,16 +177,22 @@ function Section({ title, items }) {
       >
         {title}
       </Typography>
-      <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
+      <Box
+        sx={{
+          minHeight: minHeight,
+          maxHeight: maxHeight,
+          overflowY: maxHeight ? "auto" : "visible",
+          pr: 1,
+        }}
+      >
         {items.map((item, i) => (
-          <Box key={i}>
+          <Box key={i} sx={{ mb: 1 }}>
             {item.title && <Typography sx={{ fontWeight: 700 }}>{item.title}</Typography>}
             {item.school && <Typography sx={{ fontWeight: 600 }}>{item.school}</Typography>}
             {item.degree && <Typography sx={{ fontWeight: 700 }}>{item.degree}</Typography>}
             {item.role && (
               <Typography sx={{ fontWeight: 600 }}>
-                {item.role}
-                {item.company ? ` - ${item.company}` : ""}
+                {item.role} {item.company ? `- ${item.company}` : ""}
               </Typography>
             )}
             {item.year && (
@@ -216,11 +203,7 @@ function Section({ title, items }) {
             {item.description && (
               <Typography
                 variant="body2"
-                sx={{
-                  whiteSpace: "normal",
-                  overflow: "visible",
-                  textOverflow: "unset",
-                }}
+                sx={{ whiteSpace: "normal" }}
               >
                 {item.description}
               </Typography>
