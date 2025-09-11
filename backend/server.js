@@ -10,7 +10,8 @@ const db_Url = process.env.MONGO_URL;
 const userRouter = require("./src/routes/userRouter");
 const resumeRouter = require("./src/routes/resumeRouter");
 const uploadRouter = require("./src/routes/uploadRouter");
-
+app.use(express.json());
+app.use(cookieParser());
 app.use(
   cors({
     origin: "http://localhost:5173",
@@ -18,9 +19,7 @@ app.use(
     credentials: true,
   })
 );
-app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
-app.use(cookieParser());
 app.use("/api/upload", uploadRouter);
 app.use("/resumes", resumeRouter);
 app.use("/", userRouter);
