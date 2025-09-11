@@ -3,6 +3,7 @@
 /backend/node_modules/
 node_modules/
 
+/frontend/.env
 # Logs
 logs
 *.log
