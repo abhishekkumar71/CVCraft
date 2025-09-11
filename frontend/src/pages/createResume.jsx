@@ -37,7 +37,7 @@ export default function CreateResume({ user, setAuthOpen }) {
   const params = new URLSearchParams(location.search);
   const selectedTemplate = params.get("template");
   const { id } = useParams();
-const API = import.meta.env.VITE_API_URL;
+  const API = import.meta.env.VITE_API_URL;
   useEffect(() => {
     if (id) {
       const fetchResume = async () => {
@@ -276,14 +276,10 @@ const API = import.meta.env.VITE_API_URL;
           fd.append("file", blob, "preview.png");
           fd.append("type", "preview");
 
-          const uploadRes = await axios.post(
-            `${API}/api/upload/preview`,
-            fd,
-            {
-              headers: { "Content-Type": "multipart/form-data" },
-              withCredentials: true,
-            }
-          );
+          const uploadRes = await axios.post(`${API}/api/upload/preview`, fd, {
+            headers: { "Content-Type": "multipart/form-data" },
+            withCredentials: true,
+          });
 
           previewUrl = uploadRes.data.url;
         }
@@ -565,7 +561,7 @@ const API = import.meta.env.VITE_API_URL;
           ))}
         </Select>
       </Box>
-      <form onSubmit={handleSubmit} style={{padding:"2rem"}}>
+      <form onSubmit={handleSubmit} style={{ padding: "2rem" }}>
         {/* Personal */}
         <Accordion defaultExpanded>
           <AccordionSummary expandIcon={<ExpandMoreIcon />}>
@@ -1054,8 +1050,8 @@ const API = import.meta.env.VITE_API_URL;
           sx={{
             mt: 4,
             display: "flex",
-            justifyContent: "center",
-            alignItems: "flex-start",
+            justifyContent: "space-around",
+            alignItems: "center",
             gap: 4,
             flexWrap: "wrap",
           }}
@@ -1064,8 +1060,8 @@ const API = import.meta.env.VITE_API_URL;
           <Box
             sx={{
               overflow: "hidden",
-              width: 360,
-              height: "auto",
+              width: 400,
+              height: 500,
             }}
           >
             <Box
