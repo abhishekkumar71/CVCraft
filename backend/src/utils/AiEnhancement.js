@@ -14,11 +14,11 @@ Rules:
    - Projects
    - Certifications
    - Achievements
-3. Suggest **up to 5 relevant skills** based on projects/experience; do NOT remove existing skills.
-4. Do NOT exceed the length of input significantly.
-5. Return the result as valid JSON with **the same structure as input**.
-6. Keep all arrays intact; do not add/remove objects.
-7. Keep descriptions concise, but professional.
+3. Suggest up to 5 relevant skills based on projects/experience; do NOT remove existing skills.
+4. Keep all arrays intact; do not add/remove objects.
+5. Return the result as valid JSON with the same structure as input.
+6. Keep descriptions concise and professional, with a maximum of **30 words per description**.
+7. Do NOT exceed the length of input significantly.
 
 Input Resume:
 ${JSON.stringify(formData)}

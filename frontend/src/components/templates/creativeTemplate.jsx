@@ -149,6 +149,8 @@ export default function CreativeTemplate({ data = {} }) {
             color: "#000",
             overflow: "hidden",
             textAlign: "left",
+            flexDirection:"column",
+            width:"25rem"
           }}
         >
           <Section
