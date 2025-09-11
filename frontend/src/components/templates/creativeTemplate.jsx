@@ -93,10 +93,10 @@ export default function CreativeTemplate({ data = {} }) {
               </Typography>
               <Box
                 sx={{
-                  display: "flex",
-                  flexWrap: "wrap",
+                  display: "grid",
+                  gridTemplateColumns: "repeat(3, auto)", // 3 columns, auto width
                   gap: 1,
-                  justifyContent: "flex-start",
+                  justifyContent: "start",
                 }}
               >
                 {skills.map((s, i) => (
@@ -105,7 +105,7 @@ export default function CreativeTemplate({ data = {} }) {
                     label={s}
                     size="small"
                     sx={{
-                      width: "min-content",
+                      width: "max-content",
                       bgcolor: "#1e3a5f",
                       color: "#fff",
                       fontSize: "0.75rem",
@@ -147,7 +147,13 @@ export default function CreativeTemplate({ data = {} }) {
           item
           xs={12}
           md={8}
-          sx={{ p: 4, color: "#000", overflow: "hidden", textAlign: "left" }}
+          sx={{
+            p: 4,
+            color: "#000",
+            overflowX: "hidden", // prevent horizontal growth
+            overflowY: "auto",   // allow vertical scroll if content is tall
+            textAlign: "left",
+          }}
         >
           <Section
             title="EXPERIENCE"
@@ -157,7 +163,6 @@ export default function CreativeTemplate({ data = {} }) {
               year: exp.duration,
               description: exp.description,
             }))}
-            maxHeight={200}
           />
           <Section
             title="EDUCATION"
@@ -166,10 +171,9 @@ export default function CreativeTemplate({ data = {} }) {
               school: edu.school,
               year: edu.year,
             }))}
-            maxHeight={150}
           />
-          <Section title="PROJECTS" items={projects} maxHeight={150} />
-          <Section title="ACHIEVEMENTS" items={achievements} maxHeight={120} />
+          <Section title="PROJECTS" items={projects} />
+          <Section title="ACHIEVEMENTS" items={achievements} />
         </Grid>
       </Grid>
     </Box>
@@ -177,7 +181,7 @@ export default function CreativeTemplate({ data = {} }) {
 }
 
 // 🔹 Reusable Section
-function Section({ title, items, maxHeight }) {
+function Section({ title, items }) {
   return (
     <>
       <Typography
@@ -192,35 +196,30 @@ function Section({ title, items, maxHeight }) {
       >
         {title}
       </Typography>
-      <Box sx={{ maxHeight, overflowY: "auto", pr: 1 }}>
+      <Box sx={{ display: "flex", flexDirection: "column", gap: 1 }}>
         {items.map((item, i) => (
-          <Box key={i} sx={{ mb: 1 }}>
+          <Box key={i}>
             {item.title && <Typography sx={{ fontWeight: 700 }}>{item.title}</Typography>}
             {item.school && <Typography sx={{ fontWeight: 600 }}>{item.school}</Typography>}
             {item.degree && <Typography sx={{ fontWeight: 700 }}>{item.degree}</Typography>}
-
             {item.role && (
               <Typography sx={{ fontWeight: 600 }}>
                 {item.role}
                 {item.company ? ` - ${item.company}` : ""}
               </Typography>
             )}
-
             {item.year && (
               <Typography variant="caption" color="text.secondary">
                 {item.year}
               </Typography>
             )}
-
             {item.description && (
               <Typography
                 variant="body2"
                 sx={{
-                  overflow: "hidden",
-                  textOverflow: "ellipsis",
-                  display: "-webkit-box",
-                  WebkitLineClamp: 3,
-                  WebkitBoxOrient: "vertical",
+                  whiteSpace: "normal",
+                  overflow: "visible",
+                  textOverflow: "unset",
                 }}
               >
                 {item.description}
