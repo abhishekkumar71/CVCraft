@@ -35,7 +35,7 @@ export default function AuthModal({ open, setOpen, mode, setMode, onSuccess }) {
 
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
-  const API_BASE_URL = "http://localhost:8080";
+  const API_BASE_URL = import.meta.env.VITE_API_URL;
   const handleClose = () => {
     setOpen(false);
     setErrors({});
