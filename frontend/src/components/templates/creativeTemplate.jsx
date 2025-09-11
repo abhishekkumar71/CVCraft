@@ -151,18 +151,37 @@ export default function CreativeTemplate({ data = {} }) {
             textAlign: "left",
           }}
         >
-          <Section title="EXPERIENCE" items={experience} minHeight={150} maxHeight={250} />
-          <Section title="EDUCATION" items={education} minHeight={100} maxHeight={180} />
-          <Section title="PROJECTS" items={projects} minHeight={100} maxHeight={220} />
-          <Section title="ACHIEVEMENTS" items={achievements} minHeight={80} maxHeight={150} />
+          <Section
+            title="EXPERIENCE"
+            items={experience}
+            minHeight={150}
+            maxHeight={250}
+          />
+          <Section
+            title="EDUCATION"
+            items={education}
+            minHeight={100}
+            maxHeight={180}
+          />
+          <Section
+            title="PROJECTS"
+            items={projects}
+            minHeight={100}
+            maxHeight={220}
+          />
+          <Section
+            title="ACHIEVEMENTS"
+            items={achievements}
+            minHeight={80}
+            maxHeight={150}
+          />
         </Grid>
       </Grid>
     </Box>
   );
 }
 
-// 🔹 Section component with dynamic vertical space
-function Section({ title, items, minHeight, maxHeight }) {
+function Section({ title, items, maxHeight = 200, lines = 3 }) {
   return (
     <>
       <Typography
@@ -177,22 +196,22 @@ function Section({ title, items, minHeight, maxHeight }) {
       >
         {title}
       </Typography>
-      <Box
-        sx={{
-          minHeight: minHeight,
-          maxHeight: maxHeight,
-          overflowY: maxHeight ? "auto" : "visible",
-          pr: 1,
-        }}
-      >
+      <Box sx={{ maxHeight, overflow: "hidden", pr: 1 }}>
         {items.map((item, i) => (
           <Box key={i} sx={{ mb: 1 }}>
-            {item.title && <Typography sx={{ fontWeight: 700 }}>{item.title}</Typography>}
-            {item.school && <Typography sx={{ fontWeight: 600 }}>{item.school}</Typography>}
-            {item.degree && <Typography sx={{ fontWeight: 700 }}>{item.degree}</Typography>}
+            {item.title && (
+              <Typography sx={{ fontWeight: 700 }}>{item.title}</Typography>
+            )}
+            {item.school && (
+              <Typography sx={{ fontWeight: 600 }}>{item.school}</Typography>
+            )}
+            {item.degree && (
+              <Typography sx={{ fontWeight: 700 }}>{item.degree}</Typography>
+            )}
             {item.role && (
               <Typography sx={{ fontWeight: 600 }}>
-                {item.role} {item.company ? `- ${item.company}` : ""}
+                {item.role}
+                {item.company ? ` - ${item.company}` : ""}
               </Typography>
             )}
             {item.year && (
@@ -203,7 +222,13 @@ function Section({ title, items, minHeight, maxHeight }) {
             {item.description && (
               <Typography
                 variant="body2"
-                sx={{ whiteSpace: "normal" }}
+                sx={{
+                  display: "-webkit-box",
+                  WebkitLineClamp: lines,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
               >
                 {item.description}
               </Typography>
