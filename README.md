@@ -66,28 +66,28 @@ Cloudinary – Cloud storage for images/videos/certificates.
 
 ***SCREENSHOTS***
 ### Home page
-![home page](./assets/home.png)
+![home page](.src/assets/home.png)
 
 ### Explore page
-![explore templates](./assets/explore.png)
+![explore templates](.src/assets/explore.png)
 
 ###Resume Form
-![resume form](./assets/resumeForm.png)
+![resume form](.src/assets/resumeForm.png)
 
 ### Enhanced with AI
-![enhanced resume](./assets/enhancedWithAI.png)
+![enhanced resume](.src/assets/enhancedWithAI.png)
 
 ### working
-![working](./assets/working.png)
+![working](.src/assets/working.png)
 
 ### preview
-![preview](./assets/preview.png)
+![preview](.src/assets/preview.png)
 
 ### download
-![download](./assets/download.png)
+![download](.src/assets/download.png)
 
 ### dashboard
-![dashboard](./assets/dashboard.png)
+![dashboard](.src/assets/dashboard.png)
 
 
 
