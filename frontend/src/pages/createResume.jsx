@@ -489,13 +489,13 @@ export default function CreateResume({ user, setAuthOpen }) {
     }
   };
   // Save button wrapper
-  const handleSaveResume = (e) => {
+  const handleSaveResume = () => {
     if (!isLoggedIn) {
       // check if user is logged in
       setAuthOpen(true); // open login/signup modal if not
       return;
     }
-    handleSubmit(e); // call your existing save function
+    handleSubmit(); // call your existing save function
   };
 
   // AI Enhance wrapper
