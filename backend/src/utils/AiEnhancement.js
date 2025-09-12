@@ -14,7 +14,7 @@ Rules:
    - Projects
    - Certifications
    - Achievements
-3. Suggest up to 5 relevant skills based on projects/experience; do NOT remove existing skills.
+3. Suggest up to 5 relevant skills based on projects/experience; do NOT repeat or remove existing skills.
 4. Keep all arrays intact; do not add/remove objects.
 5. Return the result as valid JSON with the same structure as input.
 6. Keep descriptions concise and professional, with a maximum of **30 words per description**.

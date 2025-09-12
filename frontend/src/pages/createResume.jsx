@@ -383,22 +383,28 @@ export default function CreateResume({ user, setAuthOpen }) {
     if (!previewRef.current) return;
 
     try {
-      // Temporarily remove preview scaling
-      const originalTransform = previewRef.current.style.transform;
-      previewRef.current.style.transform = "none";
+      // Create hidden container
+      const hiddenContainer = document.createElement("div");
+      hiddenContainer.style.position = "fixed";
+      hiddenContainer.style.left = "-9999px";
+      hiddenContainer.style.top = "0";
+      hiddenContainer.style.background = "#fff";
+      hiddenContainer.appendChild(previewRef.current.cloneNode(true));
+      document.body.appendChild(hiddenContainer);
 
-      // Capture the resume preview
-      const canvas = await html2canvas(previewRef.current, {
-        scale: 2,
-        useCORS: true,
-      });
+      const clone = hiddenContainer.firstChild;
+
+      // Remove any transform in the clone
+      clone.style.transform = "none";
+
+      // Capture canvas
+      const canvas = await html2canvas(clone, { scale: 2, useCORS: true });
       const imgData = canvas.toDataURL("image/png");
 
       const pdf = new jsPDF("p", "mm", "a4");
       const pdfWidth = pdf.internal.pageSize.getWidth();
       const pdfHeight = pdf.internal.pageSize.getHeight();
 
-      // Calculate the number of pages
       const imgWidth = canvas.width;
       const imgHeight = canvas.height;
       const ratio = imgWidth / pdfWidth;
@@ -406,11 +412,9 @@ export default function CreateResume({ user, setAuthOpen }) {
       let heightLeft = imgHeight;
       let position = 0;
 
-      // Add first page
       pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight / ratio);
       heightLeft -= pageHeight;
 
-      // Add additional pages if content overflows
       while (heightLeft > 0) {
         position = heightLeft - imgHeight / ratio;
         pdf.addPage();
@@ -418,11 +422,10 @@ export default function CreateResume({ user, setAuthOpen }) {
         heightLeft -= pageHeight;
       }
 
-      // Save PDF
       pdf.save("resume.pdf");
 
-      // Restore original scale
-      previewRef.current.style.transform = originalTransform;
+      // Remove hidden container
+      document.body.removeChild(hiddenContainer);
     } catch (err) {
       console.error("Download failed:", err);
     }
