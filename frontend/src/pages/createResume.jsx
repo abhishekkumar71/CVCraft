@@ -382,22 +382,52 @@ export default function CreateResume({ user, setAuthOpen }) {
   const handleDownload = async () => {
     if (!previewRef.current) return;
 
-    // temporarily remove preview scale
-    const originalStyle = previewRef.current.style.transform;
-    previewRef.current.style.transform = "none";
+    try {
+      // Temporarily remove preview scaling
+      const originalTransform = previewRef.current.style.transform;
+      previewRef.current.style.transform = "none";
 
-    const canvas = await html2canvas(previewRef.current, { scale: 2 });
-    const imgData = canvas.toDataURL("image/png");
+      // Capture the resume preview
+      const canvas = await html2canvas(previewRef.current, {
+        scale: 2,
+        useCORS: true,
+      });
+      const imgData = canvas.toDataURL("image/png");
 
-    const pdf = new jsPDF("p", "mm", "a4");
-    const pdfWidth = pdf.internal.pageSize.getWidth();
-    const pdfHeight = pdf.internal.pageSize.getHeight();
+      const pdf = new jsPDF("p", "mm", "a4");
+      const pdfWidth = pdf.internal.pageSize.getWidth();
+      const pdfHeight = pdf.internal.pageSize.getHeight();
 
-    pdf.addImage(imgData, "PNG", 0, 0, pdfWidth, pdfHeight);
-    pdf.save("resume.pdf");
+      // Calculate the number of pages
+      const imgWidth = canvas.width;
+      const imgHeight = canvas.height;
+      const ratio = imgWidth / pdfWidth;
+      const pageHeight = pdfHeight * ratio;
+      let heightLeft = imgHeight;
+      let position = 0;
 
-    previewRef.current.style.transform = originalStyle;
+      // Add first page
+      pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight / ratio);
+      heightLeft -= pageHeight;
+
+      // Add additional pages if content overflows
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight / ratio;
+        pdf.addPage();
+        pdf.addImage(imgData, "PNG", 0, position, pdfWidth, imgHeight / ratio);
+        heightLeft -= pageHeight;
+      }
+
+      // Save PDF
+      pdf.save("resume.pdf");
+
+      // Restore original scale
+      previewRef.current.style.transform = originalTransform;
+    } catch (err) {
+      console.error("Download failed:", err);
+    }
   };
+
   const handleAIEnhance = async () => {
     try {
       setLoadingAI(true);
@@ -520,16 +550,15 @@ export default function CreateResume({ user, setAuthOpen }) {
       setAuthOpen(true);
       return;
     }
-    await handleAIEnhance(); // call your existing AI enhance function
+    await handleAIEnhance();
   };
 
-  // Download wrapper (optional if you want to require login)
   const handleDownloadResume = async () => {
     if (!isLoggedIn) {
       setAuthOpen(true);
       return;
     }
-    await handleDownload(); // call your existing download function
+    await handleDownload();
   };
 
   return (
