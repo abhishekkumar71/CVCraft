@@ -37,7 +37,7 @@ export default function CreateResume({ user, setAuthOpen }) {
   const params = new URLSearchParams(location.search);
   const selectedTemplate = params.get("template");
   const { id } = useParams();
-  const API = "http://localhost:8080";
+  const API = import.meta.env.VITE_API_URL;
   useEffect(() => {
     if (id) {
       const fetchResume = async () => {
@@ -268,10 +268,10 @@ export default function CreateResume({ user, setAuthOpen }) {
 
         const canvas = await html2canvas(previewRef.current, {
           useCORS: true,
-          scale: 2, 
+          scale: 2,
         });
 
-        previewRef.current.style.transform = originalStyle; 
+        previewRef.current.style.transform = originalStyle;
 
         const blob = await new Promise((resolve) =>
           canvas.toBlob(resolve, "image/png")
@@ -322,7 +322,7 @@ export default function CreateResume({ user, setAuthOpen }) {
             }
           );
 
-          cert.fileUrl = uploadRes.data.url; 
+          cert.fileUrl = uploadRes.data.url;
         } catch (err) {
           console.error("Certificate upload failed:", err);
         }
