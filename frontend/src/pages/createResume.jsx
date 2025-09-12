@@ -78,6 +78,7 @@ export default function CreateResume({ user, setAuthOpen }) {
       { title: "", issuer: "", year: "", file: "", fileName: "" },
     ],
     achievements: [{ title: "", description: "", year: "" }],
+    previewUrl: "",
   });
 
   const [errors, setErrors] = useState({});
@@ -239,7 +240,6 @@ export default function CreateResume({ user, setAuthOpen }) {
   const handleSubmit = async (e) => {
     if (e) e.preventDefault();
 
-    // Basic validation
     if (!validate()) {
       const errorMessages = Object.values(errors);
       if (errorMessages.length > 0) {
@@ -260,7 +260,8 @@ export default function CreateResume({ user, setAuthOpen }) {
       return;
     }
 
-    let previewUrl = null;
+
+    let previewUrl = formData.previewUrl; 
     try {
       if (previewRef.current) {
         const originalStyle = previewRef.current.style.transform;
@@ -282,7 +283,7 @@ export default function CreateResume({ user, setAuthOpen }) {
           );
         } else if (blob.size > 10 * 1024 * 1024) {
           console.warn(
-            "Preview blob too large, skipping upload:",
+            "Preview blob too large:",
             blob.size / 1024 / 1024,
             "MB"
           );
@@ -295,11 +296,9 @@ export default function CreateResume({ user, setAuthOpen }) {
             headers: { "Content-Type": "multipart/form-data" },
             withCredentials: true,
           });
-
           if (uploadRes.data?.url) {
-            previewUrl = uploadRes.data.url;
-          } else {
-            console.warn("Preview upload succeeded but no URL returned.");
+            previewUrl = uploadRes.data.url; 
+            setFormData((prev) => ({ ...prev, previewUrl })); 
           }
         }
       }
@@ -307,28 +306,40 @@ export default function CreateResume({ user, setAuthOpen }) {
       console.warn("Preview upload failed:", err.message || err);
     }
 
-    for (let cert of formData.certifications) {
-      if (cert.file instanceof File) {
-        const fd = new FormData();
-        fd.append("file", cert.file);
 
-        try {
-          const uploadRes = await axios.post(
-            `${API}/api/upload/certificate`,
-            fd,
-            {
-              headers: { "Content-Type": "multipart/form-data" },
-              withCredentials: true,
-            }
-          );
+    const updatedCerts = await Promise.all(
+      formData.certifications.map(async (cert) => {
+        if (cert.file instanceof File) {
+          try {
+            const fd = new FormData();
+            fd.append("file", cert.file);
 
-          cert.fileUrl = uploadRes.data.url;
-        } catch (err) {
-          console.error("Certificate upload failed:", err);
+            const uploadRes = await axios.post(
+              `${API}/api/upload/certificate`,
+              fd,
+              {
+                headers: { "Content-Type": "multipart/form-data" },
+                withCredentials: true,
+              }
+            );
+
+            return {
+              ...cert,
+              fileUrl: uploadRes.data.url,
+              fileName: cert.file.name, // original name
+            };
+          } catch (err) {
+            console.error("Certificate upload failed:", err);
+            return cert; 
+          }
         }
-      }
-    }
+        return cert; 
+      })
+    );
 
+    setFormData((prev) => ({ ...prev, certifications: updatedCerts }));
+
+   
     const payload = {
       template: formData.template,
       info: {
@@ -363,8 +374,8 @@ export default function CreateResume({ user, setAuthOpen }) {
           title: (p.title || "").trim(),
           description: (p.description || "").trim(),
         })),
-      certifications: formData.certifications
-        .filter((c) => c.title || c.file)
+      certifications: updatedCerts
+        .filter((c) => c.title || c.fileUrl)
         .map((c) => ({
           title: (c.title || "").trim(),
           issuer: (c.issuer || "").trim(),
@@ -379,10 +390,10 @@ export default function CreateResume({ user, setAuthOpen }) {
           description: (a.description || "").trim(),
           year: (a.year || "").trim(),
         })),
-      preview: previewUrl, // saved preview
+      preview: previewUrl, 
     };
 
-    // ---------- SEND TO SERVER ----------
+   
     try {
       const res = id
         ? await axios.put(`${API}/resumes/${id}`, payload, {
@@ -407,8 +418,6 @@ export default function CreateResume({ user, setAuthOpen }) {
   };
 
   const handleDownload = async () => {
-    console.log("clicked....");
-    console.log(previewRef);
     if (!previewRef.current) return;
 
     try {

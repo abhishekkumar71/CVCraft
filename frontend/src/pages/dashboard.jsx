@@ -12,7 +12,6 @@ import {
 } from "@mui/material";
 import { useNavigate } from "react-router-dom";
 import axios from "axios";
-import TemplateRenderer from "../components/templateRenderer";
 
 export default function Dashboard() {
   const [resumes, setResumes] = useState([]);
