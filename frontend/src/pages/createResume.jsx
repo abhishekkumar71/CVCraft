@@ -327,7 +327,7 @@ export default function CreateResume({ user, setAuthOpen }) {
           title: (c.title || "").trim(),
           issuer: (c.issuer || "").trim(),
           year: (c.year || "").trim(),
-          file: c.file,
+          fileUrl: c.file,
           fileName: c.fileName,
         })),
       achievements: formData.achievements

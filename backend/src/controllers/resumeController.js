@@ -11,7 +11,7 @@ module.exports.createResume = async (req, res) => {
       template,
       projects,
       certifications,
-      achievements,
+      achievements,photo
     } = req.body;
 
     // Validate required fields
@@ -36,7 +36,7 @@ module.exports.createResume = async (req, res) => {
       projects,
       certifications,
       achievements,
-      template,
+      template,photo
     });
 
     await newResume.save();
