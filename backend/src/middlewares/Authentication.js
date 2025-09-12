@@ -2,7 +2,7 @@ const jwt = require("jsonwebtoken");
 const User = require("../models/userModel");
 
 module.exports.verifyUser = async (req, res, next) => {
-  const token = req.cookies.cookie;
+  const token = req.cookies.token;
   if (!token) {
     return res.status(401).json({
       message: "authentication failed!",

@@ -103,7 +103,7 @@ const API = import.meta.env.VITE_API_URL;
                   borderRadius: 2,
                   overflow: "hidden",
                   display: "flex",
-                  flexDirection: "column", // important
+                  flexDirection: "column", 
                   transition: "transform 0.3s",
                   "&:hover": {
                     transform: "scale(1.05)",
@@ -114,7 +114,7 @@ const API = import.meta.env.VITE_API_URL;
                 {/* Preview area */}
                 <CardActionArea
                   onClick={() => navigate(`/resumes/${resume._id}`)}
-                  sx={{ flex: "1 1 auto", overflow: "hidden" }} // take remaining height
+                  sx={{ flex: "1 1 auto", overflow: "hidden" }} 
                 >
                   <Box
                     sx={{

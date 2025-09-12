@@ -21,10 +21,11 @@ module.exports.signup = async (req, res) => {
     const newUser = new User({ username, email, password });
     await newUser.save();
     const token = createSecretToken(newUser._id);
-    res.cookie("cookie", token, {
+    res.cookie("token", token, {
       httpOnly: true,
       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       secure: process.env.NODE_ENV === "production",
+      maxAge: 3 * 24 * 60 * 60 * 1000,
     });
     return res.status(status.CREATED).json({
       message: "User sign Up successful!",
@@ -62,10 +63,11 @@ module.exports.login = async (req, res) => {
       });
     }
     const token = createSecretToken(user._id);
-    res.cookie("cookie", token, {
+    res.cookie("token", token, {
       httpOnly: true,
       sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
       secure: process.env.NODE_ENV === "production",
+      maxAge: 3 * 24 * 60 * 60 * 1000,
     });
     return res.status(201).json({
       message: "Login Successful",
@@ -96,7 +98,7 @@ module.exports.me = async (req, res) => {
   }
 };
 module.exports.logout = async (req, res) => {
-  res.clearCookie("cookie", {
+  res.clearCookie("token", {
     httpOnly: true,
     sameSite: process.env.NODE_ENV === "production" ? "none" : "lax",
     secure: process.env.NODE_ENV === "production",

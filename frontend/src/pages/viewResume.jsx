@@ -7,11 +7,12 @@ import { useParams } from "react-router-dom";
 export default function ViewResume() {
   const { id } = useParams();
   const [resume, setResume] = useState(null);
+  const API = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     const fetchResume = async () => {
       try {
-        const res = await axios.get(`http://localhost:8080/resumes/${id}`, {
+        const res = await axios.get(`${API}/resumes/${id}`, {
           withCredentials: true,
         });
         if (res.data?.success) setResume(res.data.data);
@@ -24,8 +25,23 @@ export default function ViewResume() {
 
   if (!resume)
     return (
-      <Container>
-        <Typography>Loading...</Typography>
+      <Container
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          justifyContent: "center",
+          height: "80vh",
+          textAlign: "center",
+        }}
+      >
+        <CircularProgress size={48} thickness={4} color="primary" />
+        <Typography variant="h6" sx={{ mt: 2 }}>
+          Fetching your resume...
+        </Typography>
+        <Typography variant="body2" color="text.secondary" sx={{ mt: 1 }}>
+          Please wait while we prepare your resume preview.
+        </Typography>
       </Container>
     );
 
