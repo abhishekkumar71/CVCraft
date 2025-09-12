@@ -35,7 +35,7 @@ const App = () => {
   const API_BASE_URL = import.meta.env.VITE_API_URL;
   useEffect(() => {
     axios
-      .get(`${API_BASE_URL}/me`)
+      .get(`${API_BASE_URL}/me`, { withCredentials: true })
       .then((res) => setUser(res.data.user))
       .catch(() => setUser(null))
       .finally(() => setLoading(false));
