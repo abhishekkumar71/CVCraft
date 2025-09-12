@@ -4,7 +4,7 @@ import ClassicTemplate from "./templates/classicTemplate";
 import MinimalTemplate from "./templates/minimalTemplate";
 import CreativeTemplate from "./templates/creativeTemplate";
 
-export default function TemplateRenderer({ resume }) {
+export default function TemplateRenderer({ resume}) {
   const tpl = resume.template || "modern";
   switch (tpl) {
     case "classic":

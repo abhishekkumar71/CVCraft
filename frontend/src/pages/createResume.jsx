@@ -37,7 +37,7 @@ export default function CreateResume({ user, setAuthOpen }) {
   const params = new URLSearchParams(location.search);
   const selectedTemplate = params.get("template");
   const { id } = useParams();
-  const API = import.meta.env.VITE_API_URL;
+  const API = "http://localhost:8080";
   useEffect(() => {
     if (id) {
       const fetchResume = async () => {
@@ -238,6 +238,8 @@ export default function CreateResume({ user, setAuthOpen }) {
 
   const handleSubmit = async (e) => {
     if (e) e.preventDefault();
+
+    // Basic validation
     if (!validate()) {
       const errorMessages = Object.values(errors);
       if (errorMessages.length > 0) {
@@ -261,16 +263,30 @@ export default function CreateResume({ user, setAuthOpen }) {
     let previewUrl = null;
     try {
       if (previewRef.current) {
+        const originalStyle = previewRef.current.style.transform;
+        previewRef.current.style.transform = "none";
+
         const canvas = await html2canvas(previewRef.current, {
           useCORS: true,
-          scale: 0.5,
+          scale: 2, 
         });
+
+        previewRef.current.style.transform = originalStyle; 
 
         const blob = await new Promise((resolve) =>
           canvas.toBlob(resolve, "image/png")
         );
-
-        if (blob) {
+        if (!blob) {
+          console.warn(
+            "Preview capture returned empty blob. Skipping preview upload."
+          );
+        } else if (blob.size > 10 * 1024 * 1024) {
+          console.warn(
+            "Preview blob too large, skipping upload:",
+            blob.size / 1024 / 1024,
+            "MB"
+          );
+        } else {
           const fd = new FormData();
           fd.append("file", blob, "preview.png");
           fd.append("type", "preview");
@@ -280,27 +296,36 @@ export default function CreateResume({ user, setAuthOpen }) {
             withCredentials: true,
           });
 
-          previewUrl = uploadRes.data.url;
+          if (uploadRes.data?.url) {
+            previewUrl = uploadRes.data.url;
+          } else {
+            console.warn("Preview upload succeeded but no URL returned.");
+          }
         }
       }
     } catch (err) {
-      console.warn("Preview upload failed:", err);
+      console.warn("Preview upload failed:", err.message || err);
     }
+
     for (let cert of formData.certifications) {
-      if (cert.file && !cert.fileUrl) {
+      if (cert.file instanceof File) {
         const fd = new FormData();
         fd.append("file", cert.file);
 
-        const uploadRes = await axios.post(
-          `${API}/api/upload/certificate`,
-          fd,
-          {
-            headers: { "Content-Type": "multipart/form-data" },
-            withCredentials: true,
-          }
-        );
+        try {
+          const uploadRes = await axios.post(
+            `${API}/api/upload/certificate`,
+            fd,
+            {
+              headers: { "Content-Type": "multipart/form-data" },
+              withCredentials: true,
+            }
+          );
 
-        cert.fileUrl = uploadRes.data.url;
+          cert.fileUrl = uploadRes.data.url; 
+        } catch (err) {
+          console.error("Certificate upload failed:", err);
+        }
       }
     }
 
@@ -344,7 +369,7 @@ export default function CreateResume({ user, setAuthOpen }) {
           title: (c.title || "").trim(),
           issuer: (c.issuer || "").trim(),
           year: (c.year || "").trim(),
-          fileUrl: c.file,
+          fileUrl: c.fileUrl,
           fileName: c.fileName,
         })),
       achievements: formData.achievements
@@ -354,9 +379,10 @@ export default function CreateResume({ user, setAuthOpen }) {
           description: (a.description || "").trim(),
           year: (a.year || "").trim(),
         })),
-      preview: previewUrl,
+      preview: previewUrl, // saved preview
     };
 
+    // ---------- SEND TO SERVER ----------
     try {
       const res = id
         ? await axios.put(`${API}/resumes/${id}`, payload, {
@@ -379,7 +405,10 @@ export default function CreateResume({ user, setAuthOpen }) {
       enqueueSnackbar("Server error", { variant: "error" });
     }
   };
+
   const handleDownload = async () => {
+    console.log("clicked....");
+    console.log(previewRef);
     if (!previewRef.current) return;
 
     try {
@@ -557,6 +586,7 @@ export default function CreateResume({ user, setAuthOpen }) {
   };
 
   const handleDownloadResume = async () => {
+    console.log("clicked");
     if (!isLoggedIn) {
       setAuthOpen(true);
       return;
@@ -974,7 +1004,7 @@ export default function CreateResume({ user, setAuthOpen }) {
                         px: 1,
                         py: 0.5,
                         borderRadius: 1,
-                        mr: 1,
+                        margin: 1,
                       }}
                     >
                       <Typography variant="body2" sx={{ mr: 1 }}>
@@ -1113,6 +1143,7 @@ export default function CreateResume({ user, setAuthOpen }) {
             }}
           >
             <Box
+              ref={previewRef}
               sx={{
                 transform: "scale(0.45)",
                 transformOrigin: "top left",

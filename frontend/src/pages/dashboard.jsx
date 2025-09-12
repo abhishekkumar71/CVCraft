@@ -18,7 +18,7 @@ export default function Dashboard() {
   const [resumes, setResumes] = useState([]);
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
-const API = import.meta.env.VITE_API_URL;
+  const API = import.meta.env.VITE_API_URL;
 
   useEffect(() => {
     const fetchResumes = async () => {
@@ -53,7 +53,7 @@ const API = import.meta.env.VITE_API_URL;
 
   if (loading) {
     return (
-      <Container sx={{ mt: 4, textAlign: "center" }}>
+      <Container sx={{ mt: 4, textAlign: "center", color: "white" }}>
         <CircularProgress />
       </Container>
     );
@@ -89,71 +89,55 @@ const API = import.meta.env.VITE_API_URL;
           No resumes yet. Start by creating one!
         </Typography>
       ) : (
-        <Grid
-          container
-          spacing={3}
-          sx={{ display: "flex", justifyContent: "space-evenly" }}
-        >
+        <Grid container spacing={3} sx={{ justifyContent: "center" }}>
           {resumes.map((resume) => (
-            <Grid item xs={12} sm={6} md={4} key={resume._id}>
+            <Grid item key={resume._id} xs={12} sm={6} md={4}>
               <Card
                 sx={{
-                  width: "20rem",
-                  height: "25rem",
+                  width: "100%",
+                  maxWidth: 320, 
+                  height: 370, 
                   borderRadius: 2,
                   overflow: "hidden",
                   display: "flex",
-                  flexDirection: "column", 
+                  flexDirection: "column",
                   transition: "transform 0.3s",
-                  "&:hover": {
-                    transform: "scale(1.05)",
-                    boxShadow: 6,
-                  },
+                  "&:hover": { transform: "scale(1.03)", boxShadow: 6 },
+                  mx: "auto",
                 }}
               >
-                {/* Preview area */}
+                {/* Preview image */}
                 <CardActionArea
                   onClick={() => navigate(`/resumes/${resume._id}`)}
-                  sx={{ flex: "1 1 auto", overflow: "hidden" }} 
+                  sx={{
+                    flex: 1,
+                    overflow: "hidden",
+                    display: "flex",
+                    justifyContent: "center",
+                    alignItems: "center",
+                    background: "#f9f9f9",
+                  }}
                 >
-                  <Box
-                    sx={{
-                      width: "100%",
-                      height: "100%",
-                      display: "flex",
-                      justifyContent: "center",
-                      alignItems: "center",
-                      background: "#f9f9f9",
-                      overflow: "hidden",
-                    }}
-                  >
+                  {resume.preview ? (
                     <Box
+                      component="img"
+                      src={resume.preview}
+                      alt="Resume preview"
                       sx={{
-                        transform: "scale(0.5)",
-                        transformOrigin: "top left",
                         width: "100%",
                         height: "100%",
+                        objectFit: "contain", 
+                        p: 1,
+                        background: "#fff",
                       }}
-                    >
-                      <TemplateRenderer
-                        resume={{
-                          ...resume,
-                          skills: Array.isArray(resume.skills)
-                            ? resume.skills
-                            : resume.skills
-                                .split(",")
-                                .map((s) => s.trim())
-                                .filter(Boolean),
-                        }}
-                      />
-                    </Box>
-                  </Box>
+                    />
+                  ) : (
+                    <Typography sx={{ p: 2 }}>No preview available</Typography>
+                  )}
                 </CardActionArea>
 
                 {/* Buttons */}
-                <CardActions
-                  sx={{ justifyContent: "space-between", flexShrink: 0 }}
-                >
+                <CardActions sx={{ justifyContent: "space-between", p: 1 }}>
                   <Button
                     size="small"
                     onClick={() => navigate(`/create/${resume._id}`)}

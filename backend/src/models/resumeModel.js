@@ -64,11 +64,10 @@ const resumeSchema = mongoose.Schema(
         year: String,
       },
     ],
+    preview: { type: String, default: "" },
 
-    // Resume template type
     template: { type: String, default: "modern" },
 
-    // Version history
     versions: { type: [snapshotSchema], default: [] },
   },
   { timestamps: true }
