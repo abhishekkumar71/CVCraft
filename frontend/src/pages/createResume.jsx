@@ -263,7 +263,7 @@ export default function CreateResume({ user, setAuthOpen }) {
       if (previewRef.current) {
         const canvas = await html2canvas(previewRef.current, {
           useCORS: true,
-          scale: 0.5, // smaller for thumbnail
+          scale: 0.5,
         });
 
         const blob = await new Promise((resolve) =>
@@ -285,6 +285,23 @@ export default function CreateResume({ user, setAuthOpen }) {
       }
     } catch (err) {
       console.warn("Preview upload failed:", err);
+    }
+    for (let cert of formData.certifications) {
+      if (cert.file && !cert.fileUrl) {
+        const fd = new FormData();
+        fd.append("file", cert.file);
+
+        const uploadRes = await axios.post(
+          `${API}/api/upload/certificate`,
+          fd,
+          {
+            headers: { "Content-Type": "multipart/form-data" },
+            withCredentials: true,
+          }
+        );
+
+        cert.fileUrl = uploadRes.data.url;
+      }
     }
 
     const payload = {
