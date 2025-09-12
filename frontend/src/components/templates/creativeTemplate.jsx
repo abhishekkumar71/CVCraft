@@ -149,8 +149,8 @@ export default function CreativeTemplate({ data = {} }) {
             color: "#000",
             overflow: "hidden",
             textAlign: "left",
-            flexDirection:"column",
-            width:"25rem"
+            flexDirection: "column",
+            width: "25rem",
           }}
         >
           <Section
@@ -233,6 +233,20 @@ function Section({ title, items, maxHeight = 200, lines = 3 }) {
                 }}
               >
                 {item.description}
+              </Typography>
+            )}
+            {item.duration && (
+              <Typography
+                variant="body2"
+                sx={{
+                  display: "-webkit-box",
+                  WebkitLineClamp: lines,
+                  WebkitBoxOrient: "vertical",
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                }}
+              >
+                {item.duration}
               </Typography>
             )}
           </Box>

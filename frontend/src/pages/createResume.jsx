@@ -237,8 +237,7 @@ export default function CreateResume({ user, setAuthOpen }) {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-
+    if (e) e.preventDefault();
     if (!validate()) {
       const errorMessages = Object.values(errors);
       if (errorMessages.length > 0) {
